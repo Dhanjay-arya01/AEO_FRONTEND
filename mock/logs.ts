@@ -1,0 +1,115 @@
+// MOCK DATA ONLY
+// Replace with GET /api/admin/logs when centralized logging (e.g. OpenTelemetry / Datadog) is connected.
+
+import { SystemLog } from '@/types/admin';
+
+export const MOCK_SYSTEM_LOGS: SystemLog[] = [
+  {
+    id: 'slog_01',
+    timestamp: '2026-04-22 12:41:06',
+    level: 'INFO',
+    service: 'audit-orchestrator',
+    auditId: 'audit_3821',
+    jobId: 'job_8821',
+    message: 'Audit transition: SEO_ANALYSIS completed, starting AEO_ANALYSIS',
+    durationMs: 4120,
+    details: {
+      projectId: 'proj_01',
+      domain: 'acme.ai',
+      pagesCrawled: 32,
+      criticalIssues: 2,
+    },
+  },
+  {
+    id: 'slog_02',
+    timestamp: '2026-04-22 12:41:05',
+    level: 'WARN',
+    service: 'seo-analyzer',
+    auditId: 'audit_3821',
+    jobId: 'job_8821',
+    message: 'High DOM depth detected on /features (32 nested nodes)',
+    durationMs: 240,
+    details: {
+      url: 'https://acme.ai/features',
+      rule: 'DOM_DEPTH_OPTIMIZATION',
+    },
+  },
+  {
+    id: 'slog_03',
+    timestamp: '2026-04-22 12:41:04',
+    level: 'INFO',
+    service: 'crawler-worker',
+    auditId: 'audit_3821',
+    jobId: 'job_8821',
+    message: 'Page extracted successfully: https://acme.ai/pricing (HTTP 200, 142ms)',
+    durationMs: 142,
+    details: {
+      wordCount: 890,
+      contentType: 'text/html; charset=utf-8',
+    },
+  },
+  {
+    id: 'slog_04',
+    timestamp: '2026-04-22 12:41:00',
+    level: 'INFO',
+    service: 'ai-generator',
+    auditId: 'audit_3823',
+    jobId: 'job_8823',
+    message: 'Synthesizing recommendations for interviewpro.ai using gpt-4o-mini',
+    durationMs: 1840,
+    details: {
+      tokensUsed: 1420,
+      costEstimate: '$0.0021',
+    },
+  },
+  {
+    id: 'slog_05',
+    timestamp: '2026-04-22 12:40:48',
+    level: 'ERROR',
+    service: 'crawler-worker',
+    auditId: 'audit_3816',
+    jobId: 'job_82931',
+    message: 'Crawl request timed out after 45000ms: https://ridgestudio.design',
+    durationMs: 45000,
+    details: {
+      error: 'ETIMEDOUT',
+      attempt: 3,
+      sentToDLQ: true,
+    },
+  },
+  {
+    id: 'slog_06',
+    timestamp: '2026-04-22 12:39:15',
+    level: 'INFO',
+    service: 'rag-indexer',
+    auditId: 'audit_3820',
+    jobId: 'job_8820',
+    message: 'Generated 384-dimensional dense vectors for 48 content chunks',
+    durationMs: 620,
+    details: {
+      vectorStore: 'qdrant-primary',
+      collection: 'northstar-dev-chunks',
+    },
+  },
+  {
+    id: 'slog_07',
+    timestamp: '2026-04-22 12:38:00',
+    level: 'DEBUG',
+    service: 'api-gateway',
+    message: 'Healthcheck ping from cluster monitor (status: OK, load: 0.42)',
+    durationMs: 2,
+    details: {
+      clientIp: '10.0.4.12',
+    },
+  },
+  {
+    id: 'slog_08',
+    timestamp: '2026-04-22 12:35:12',
+    level: 'WARN',
+    service: 'aeo-analyzer',
+    auditId: 'audit_3819',
+    jobId: 'job_8819',
+    message: 'Rate limit near threshold (85% of monthly OpenAI token quota)',
+    durationMs: 120,
+  },
+];
