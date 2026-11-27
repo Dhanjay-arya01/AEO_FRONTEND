@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Sparkles, ShieldCheck, ArrowRight, UserCheck, Lock, AlertCircle } from 'lucide-react';
+import { Sparkles, AlertCircle } from 'lucide-react';
 import { Logo } from '@/components/layout/Navbar';
-import { setSessionUser } from '@/lib/mock-api';
+import { api } from '@/lib/api';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,46 +14,27 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // MOCK AUTHENTICATION
-  // Replace with the real authentication system in production.
-  const handleLogin = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError('');
     setLoading(true);
 
-    setTimeout(async () => {
-      if (email === 'admin@example.com' && password === 'admin123') {
-        await setSessionUser({
-          id: 'usr_02',
-          name: 'Admin User',
-          email: 'admin@example.com',
-          role: 'ADMIN',
-        });
+    try {
+      const { user } = await api.login({ email: email.trim(), password });
+      if (user.role === 'ADMIN') {
         router.push('/admin');
-      } else if (email === 'alex@example.com' && password === 'password123') {
-        await setSessionUser({
-          id: 'usr_01',
-          name: 'Alex Morgan',
-          email: 'alex@example.com',
-          role: 'USER',
-        });
-        router.push('/dashboard');
       } else {
-        setLoading(false);
-        setError('Invalid credentials. Use one of the demo buttons below.');
+        router.push('/dashboard');
       }
-    }, 300);
-  };
-
-  const fillDemo = (role: 'user' | 'admin') => {
-    if (role === 'user') {
-      setEmail('alex@example.com');
-      setPassword('password123');
-    } else {
-      setEmail('admin@example.com');
-      setPassword('admin123');
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Invalid credentials. Please verify your email and password.';
+      setError(message);
+    } finally {
+      setLoading(false);
     }
-    setError('');
   };
 
   return (
@@ -100,31 +81,8 @@ export default function LoginPage() {
           <div>
             <h2 className="text-2xl font-bold text-[#192235]">Sign in to your workspace</h2>
             <p className="mt-1.5 text-xs text-[#5F6B7C]">
-              Welcome back! Choose a demo account or enter credentials.
+              Welcome back! Enter your email and password to continue.
             </p>
-          </div>
-
-          {/* Quick Demo Fill Buttons */}
-          <div className="mt-6 grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => fillDemo('user')}
-              className="flex flex-col text-left rounded-xl border border-blue-200 bg-blue-50/50 p-3 hover:border-blue-400 hover:bg-blue-50 transition-all"
-            >
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">Demo User</span>
-              <span className="text-xs font-bold text-[#192235] mt-1">Alex Morgan</span>
-              <span className="text-[10px] text-[#8E98A8]">alex@example.com</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => fillDemo('admin')}
-              className="flex flex-col text-left rounded-xl border border-purple-200 bg-purple-50/50 p-3 hover:border-purple-400 hover:bg-purple-50 transition-all"
-            >
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700">Demo Admin</span>
-              <span className="text-xs font-bold text-[#192235] mt-1">Admin Operator</span>
-              <span className="text-[10px] text-[#8E98A8]">admin@example.com</span>
-            </button>
           </div>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -143,10 +101,9 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold text-[#192235]">Password</label>
-                <span className="text-[11px] text-[#8E98A8]">alex123 / admin123</span>
-              </div>
+              <label className="block text-xs font-semibold text-[#192235] mb-1.5">
+                Password
+              </label>
               <input
                 type="password"
                 required
@@ -172,13 +129,14 @@ export default function LoginPage() {
               {loading ? 'Authenticating...' : 'Sign In'}
             </button>
 
-            {/* Google Mock Button */}
+            {/* Google OAuth (Coming Soon) */}
             <button
               type="button"
-              onClick={() => fillDemo('user')}
-              className="w-full rounded-xl border border-[#DFD9D2] bg-white py-2.5 text-xs font-semibold text-[#192235] hover:bg-[#FAF7F5] transition-colors flex items-center justify-center gap-2"
+              disabled
+              title="Google sign-in will be available soon"
+              className="w-full rounded-xl border border-[#DFD9D2] bg-[#FAF7F5] py-2.5 text-xs font-semibold text-[#8E98A8] cursor-not-allowed flex items-center justify-center gap-2"
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24">
+              <svg className="h-4 w-4 opacity-60" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
                   d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
@@ -196,7 +154,7 @@ export default function LoginPage() {
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
                 />
               </svg>
-              <span>Continue with Google</span>
+              <span>Continue with Google (Coming Soon)</span>
             </button>
           </form>
 
@@ -211,7 +169,7 @@ export default function LoginPage() {
 
       {/* Footer note */}
       <footer className="px-6 py-4 text-center text-[11px] text-[#8E98A8]">
-        Mock Authentication Layer · No real credentials sent across external networks.
+        Clearflow AI-Powered SEO + AEO Platform
       </footer>
     </div>
   );

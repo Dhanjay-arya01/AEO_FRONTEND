@@ -4,34 +4,56 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Logo } from '@/components/layout/Navbar';
-import { setSessionUser } from '@/lib/mock-api';
+import { api } from '@/lib/api';
 import { Sparkles, ArrowRight } from 'lucide-react';
 
 export default function SignupPage() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+
+    if (name.trim().length < 2) {
+      setError('Name must be at least 2 characters long.');
+      return;
+    }
+
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters long.');
+      return;
+    }
+
     if (password !== confirmPassword) {
       setError('Passwords do not match.');
       return;
     }
 
-    // MOCK REGISTRATION
-    // Replace with real registration in production
-    await setSessionUser({
-      id: `usr_${Date.now()}`,
-      name: name || 'New Creator',
-      email: email || 'user@example.com',
-      role: 'USER',
-    });
-
-    router.push('/onboarding');
+    setLoading(true);
+    try {
+      await api.signup({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+        ...(company.trim() ? { company: company.trim() } : {}),
+      });
+      router.push('/onboarding');
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Registration failed. Please check your details.';
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -81,13 +103,27 @@ export default function SignupPage() {
             </div>
 
             <div>
+              <label className="block text-xs font-semibold text-[#192235] mb-1.5">
+                Company <span className="text-[#8E98A8] font-normal">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Acme Corp"
+                className="saas-input w-full"
+              />
+            </div>
+
+            <div>
               <label className="block text-xs font-semibold text-[#192235] mb-1.5">Password</label>
               <input
                 type="password"
                 required
+                minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="At least 8 characters"
                 className="saas-input w-full"
               />
             </div>
@@ -97,6 +133,7 @@ export default function SignupPage() {
               <input
                 type="password"
                 required
+                minLength={8}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
@@ -112,9 +149,10 @@ export default function SignupPage() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-xs hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+              disabled={loading}
+              className="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-xs hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <span>Continue to Onboarding</span>
+              <span>{loading ? 'Creating Account...' : 'Continue to Onboarding'}</span>
               <ArrowRight size={15} />
             </button>
           </form>

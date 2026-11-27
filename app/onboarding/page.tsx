@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Logo } from '@/components/layout/Navbar';
+import { api } from '@/lib/api';
 import {
   Globe,
   Check,
@@ -63,6 +64,7 @@ export default function OnboardingPage() {
   const [competitorInput, setCompetitorInput] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   const addKeyword = () => {
     if (keywordInput.trim() && !keywords.includes(keywordInput.trim())) {
@@ -86,14 +88,43 @@ export default function OnboardingPage() {
     setCompetitors(competitors.filter((c) => c !== comp));
   };
 
-  const handleStartAudit = (e: React.FormEvent) => {
+  const handleStartAudit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
     setSubmitting(true);
 
-    // MOCK SUBMISSION: Simulates crawl dispatch
-    setTimeout(() => {
+    try {
+      let domain = url;
+      try {
+        domain = new URL(url).hostname.replace('www.', '');
+      } catch {
+        domain = url.replace(/https?:\/\//, '').split('/')[0];
+      }
+      const projectName = domain
+        ? `${domain.charAt(0).toUpperCase() + domain.slice(1)} Platform`
+        : 'New Project';
+
+      await api.createProject({
+        name: projectName,
+        websiteUrl: url.trim(),
+        websiteType: selectedType,
+        targetAudience,
+        targetLocation,
+        keywords,
+        competitors,
+        jobType: 'FULL_AUDIT',
+      });
+
       router.push('/dashboard/pipeline');
-    }, 600);
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Failed to launch audit. Please check your website URL.';
+      setError(message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -282,6 +313,12 @@ export default function OnboardingPage() {
                 ))}
               </div>
             </div>
+
+            {error && (
+              <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-medium text-rose-700">
+                {error}
+              </div>
+            )}
 
             {/* Submit CTA */}
             <div className="pt-2">

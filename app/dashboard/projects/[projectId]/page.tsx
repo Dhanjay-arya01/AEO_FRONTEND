@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   Globe2,
   ChevronLeft,
+  ChevronRight,
   Sparkles,
   ShieldCheck,
   Target,
