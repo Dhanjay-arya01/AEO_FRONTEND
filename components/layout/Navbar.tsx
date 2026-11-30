@@ -26,7 +26,7 @@ export function Navbar() {
           <Link href="/how-it-works" className="hover:text-blue-600 transition-colors">How it works</Link>
           <Link href="/#features" className="hover:text-blue-600 transition-colors">SEO + AEO</Link>
           <Link href="/blog" className="hover:text-blue-600 transition-colors">Blog</Link>
-          <Link href="/#pricing" className="hover:text-blue-600 transition-colors">Pricing</Link>
+          <Link href="/pricing" className="hover:text-blue-600 transition-colors">Pricing</Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -64,7 +64,7 @@ export function Footer() {
           <Link href="/blog" className="hover:text-blue-600 transition-colors">
             Blog
           </Link>
-          <Link href="/#pricing" className="hover:text-blue-600 transition-colors">
+          <Link href="/pricing" className="hover:text-blue-600 transition-colors">
             Pricing
           </Link>
           <Link href="/login" className="hover:text-blue-600 transition-colors">

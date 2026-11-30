@@ -843,7 +843,7 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#EAE4DE] bg-[#FAF7F5] px-3.5 py-1 text-xs font-semibold text-[#5F6B7C]">
             <Bot size={14} className="text-blue-600" />
-            <span>Free Initial Audit · Plans Starting at $0</span>
+            <span>Free Automated Website Audit</span>
           </div>
           <h2 className="text-3xl font-extrabold sm:text-4xl tracking-tight text-[#192235]">
             Ready to put the eight-stage intelligence pipeline to work?
@@ -860,7 +860,7 @@ export default function HowItWorksPage() {
               <ArrowRight size={16} />
             </Link>
             <Link
-              href="/#pricing"
+              href="/pricing"
               className="rounded-xl border border-[#DFD9D2] bg-[#FAF7F5] px-7 py-3.5 text-sm font-semibold text-[#192235] hover:border-blue-300 transition-colors"
             >
               Compare Plans
