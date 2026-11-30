@@ -33,7 +33,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'why-answer-engine-optimization-matters',
     title: 'Answer Engine Optimization (AEO): Why Being Cited by AI Beats Ranking #4 on Google',
     subtitle:
-      'Learn why buyers increasingly ask ChatGPT and Perplexity before searching Google—and how to structure your site to win the 1–3 citation slots.',
+      'Learn why buyers increasingly ask ChatGPT and Perplexity before searching Google—and how to structure your site to improve your content readiness for AI citations.',
     category: 'AEO & GEO',
     image: '/blog/aeo-guide.jpg',
     readTime: '6 min read',
@@ -43,7 +43,7 @@ export const BLOG_POSTS: BlogPost[] = [
       role: 'Head of Search Intelligence',
     },
     whyItMatters:
-      'Zero-click AI answers synthesize 1 to 3 trusted brands instead of showing 10 blue links. If you are not cited, you do not exist in the buyer shortlist.',
+      'AI answer engines synthesize information from relevant sources instead of only showing 10 blue links. Clear, structured facts determine whether your brand is included.',
     howToApply:
       'Publish direct question-and-answer headings, FAQPage JSON-LD schema, original benchmark stats, and unambiguous entity definitions.',
     leadImpact:
@@ -85,7 +85,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'chatgpt-search-geo-optimization-playbook',
     title: 'GEO & ChatGPT Search Optimization: A Practical Playbook for AI Search Visibility',
     subtitle:
-      'Step-by-step Generative Engine Optimization tactics to earn consistent brand mentions across ChatGPT Search, Perplexity, and Gemini.',
+      'Step-by-step Generative Engine Optimization tactics to improve opportunities for brand discovery across ChatGPT Search, Perplexity, and Gemini.',
     category: 'AEO & GEO',
     image: '/blog/geo-chatgpt.jpg',
     readTime: '7 min read',
@@ -132,7 +132,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'technical-seo-for-google-and-ai-crawlers',
     title: 'Technical SEO Foundations: Making Your Site Effortless for Googlebot and AI Bots',
     subtitle:
-      'Broken canonicals, slow TTFB, missing JSON-LD, and JavaScript rendering traps silently block both Google rankings and LLM retrieval.',
+      'Broken canonicals, slow server responses, missing JSON-LD, and JavaScript rendering traps silently block both search crawlers and LLM retrieval.',
     category: 'SEO',
     image: '/blog/technical-seo.jpg',
     readTime: '5 min read',
@@ -142,11 +142,11 @@ export const BLOG_POSTS: BlogPost[] = [
       role: 'Staff Technical SEO Lead',
     },
     whyItMatters:
-      'Neither Google nor AI search engines can rank or cite pages they cannot efficiently crawl, render, and parse.',
+      'Neither traditional search engines nor AI answer crawlers can index or cite pages they cannot efficiently crawl, render, and parse.',
     howToApply:
       'Audit HTTP status codes, enforce self-referencing canonicals, validate JSON-LD Organization/Product/FAQ schemas, and server-render core content.',
     leadImpact:
-      'Fixing indexation and Core Web Vitals unlocks immediate organic impressions across existing commercial landing pages without writing a single new post.',
+      'Fixing indexation and metadata hygiene unlocks improved organic search visibility across existing commercial landing pages without writing a single new post.',
     sections: [
       {
         heading: 'Why Technical SEO Is the Backbone of AI Visibility Too',
@@ -237,7 +237,7 @@ export const BLOG_PILLARS = [
     badge: 'Technical & On-Page',
     title: 'SEO Foundations',
     description:
-      'Why technical hygiene, crawlability, Core Web Vitals, and structured metadata keep your revenue pages ranking on Google.',
+      'Why technical hygiene, crawlability, heading structure, and structured metadata improve organic search visibility.',
     leadAngle: 'Captures steady high-intent search demand without rising ad costs.',
   },
   {
@@ -246,7 +246,7 @@ export const BLOG_PILLARS = [
     title: 'AEO & ChatGPT Search',
     description:
       'How Answer Engine Optimization & GEO get your brand cited inside ChatGPT, Perplexity, Claude, and AI Overviews.',
-    leadAngle: 'Places your brand inside the 1–3 curated answers buyers trust.',
+    leadAngle: 'Improves opportunities for brand discovery inside AI answers.',
   },
   {
     category: 'Lead Generation' as BlogCategory,
