@@ -18,7 +18,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { Navbar } from '@/components/layout/Navbar';
+import { Footer, Navbar } from '@/components/layout/Navbar';
 import { BLOG_POSTS } from '@/lib/blog-data';
 
 const PIPELINE_STAGES = [
@@ -839,36 +839,37 @@ export default function HowItWorksPage() {
       </section>
 
       {/* 09. Compact Pricing CTA & Final CTA */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#192235] to-[#0F172A] py-20 text-white">
-        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-56 w-96 rounded-full bg-blue-600/20 blur-3xl" />
-        <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold text-blue-300">
-            <Bot size={14} />
+      <section className="border-t border-[#EAE4DE] bg-white py-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#EAE4DE] bg-[#FAF7F5] px-3.5 py-1 text-xs font-semibold text-[#5F6B7C]">
+            <Bot size={14} className="text-blue-600" />
             <span>Free Initial Audit · Plans Starting at $0</span>
           </div>
-          <h2 className="text-3xl font-extrabold sm:text-4xl tracking-tight">
+          <h2 className="text-3xl font-extrabold sm:text-4xl tracking-tight text-[#192235]">
             Ready to put the eight-stage intelligence pipeline to work?
           </h2>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="mt-4 text-[#5F6B7C] text-sm sm:text-base max-w-xl mx-auto">
             Get automated website insights across deterministic technical SEO checks, semantic AEO gaps, and research-backed prioritization.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/onboarding"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/30 hover:bg-blue-500 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-sm shadow-blue-500/25 hover:bg-blue-700 transition-colors"
             >
               <span>Start Free Audit</span>
               <ArrowRight size={16} />
             </Link>
             <Link
               href="/#pricing"
-              className="rounded-xl border border-slate-700 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              className="rounded-xl border border-[#DFD9D2] bg-[#FAF7F5] px-7 py-3.5 text-sm font-semibold text-[#192235] hover:border-blue-300 transition-colors"
             >
               Compare Plans
             </Link>
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

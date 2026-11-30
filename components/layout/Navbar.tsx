@@ -48,3 +48,31 @@ export function Navbar() {
     </header>
   );
 }
+
+export function Footer() {
+  return (
+    <footer className="border-t border-[#EAE4DE] bg-[#FAF7F5] py-10 text-xs text-[#8E98A8]">
+      <div className="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-[#192235]">Clearflow AI</span>
+          <span>· Built for modern search &amp; answer engine intelligence.</span>
+        </div>
+        <div className="flex items-center gap-6">
+          <Link href="/how-it-works" className="hover:text-blue-600 transition-colors">
+            How It Works
+          </Link>
+          <Link href="/blog" className="hover:text-blue-600 transition-colors">
+            Blog
+          </Link>
+          <Link href="/#pricing" className="hover:text-blue-600 transition-colors">
+            Pricing
+          </Link>
+          <Link href="/login" className="hover:text-blue-600 transition-colors">
+            Sign In
+          </Link>
+          <span>© 2026 Clearflow Inc.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

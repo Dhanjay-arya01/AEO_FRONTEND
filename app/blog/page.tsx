@@ -11,7 +11,7 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
-import { Navbar } from '@/components/layout/Navbar';
+import { Footer, Navbar } from '@/components/layout/Navbar';
 import { BLOG_PILLARS, BLOG_POSTS, BlogCategory } from '@/lib/blog-data';
 
 type FilterOption = 'ALL' | BlogCategory;
@@ -220,35 +220,37 @@ export default function BlogIndexPage() {
       </section>
 
       {/* Bottom Lead Capture CTA */}
-      <section className="bg-gradient-to-br from-[#192235] to-[#0F172A] py-16 text-white">
+      <section className="border-t border-[#EAE4DE] bg-[#FAF7F5] py-16">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold text-blue-300">
-            <Sparkles size={14} />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#EAE4DE] bg-white px-3.5 py-1 text-xs font-semibold text-[#5F6B7C]">
+            <Sparkles size={14} className="text-blue-600" />
             <span>Put These Playbooks Into Action</span>
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#192235]">
             See how your website scores on Google &amp; AI Search right now.
           </h2>
-          <p className="mt-3 text-slate-300 text-sm max-w-xl mx-auto">
-            Run an automated technical SEO + AEO audit in under 5 minutes and uncover the exact fixes driving high-intent citations and leads.
+          <p className="mt-3 text-[#5F6B7C] text-sm max-w-xl mx-auto">
+            Run an automated technical SEO + AEO audit and uncover the exact fixes improving search discovery and answer readiness.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/onboarding"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/30 hover:bg-blue-500 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm shadow-blue-500/25 hover:bg-blue-700 transition-colors"
             >
               <span>Start Free Audit</span>
               <ArrowRight size={16} />
             </Link>
             <Link
               href="/#pricing"
-              className="rounded-xl border border-slate-700 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              className="rounded-xl border border-[#DFD9D2] bg-white px-6 py-3 text-sm font-semibold text-[#192235] hover:border-blue-300 transition-colors"
             >
               View Pricing
             </Link>
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

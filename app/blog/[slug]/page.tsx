@@ -11,7 +11,7 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
-import { Navbar } from '@/components/layout/Navbar';
+import { Footer, Navbar } from '@/components/layout/Navbar';
 import { BLOG_POSTS, getBlogPostBySlug } from '@/lib/blog-data';
 
 interface BlogDetailPageProps {
@@ -164,22 +164,22 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             ))}
 
             {/* In-article Conversion Card */}
-            <div className="mt-8 rounded-2xl bg-gradient-to-br from-[#192235] to-[#0F172A] p-6 sm:p-8 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="mt-8 rounded-2xl border border-[#EAE4DE] bg-[#FAF7F5] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 mb-1.5">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 mb-1.5">
                   <Sparkles size={14} />
                   <span>Free Automated Website Audit</span>
                 </div>
-                <h3 className="text-xl font-bold">
+                <h3 className="text-xl font-bold text-[#192235]">
                   Want to check if your site passes these SEO + AEO checks?
                 </h3>
-                <p className="mt-1 text-xs text-slate-300">
-                  Audit technical SEO, schema markup, and AI answer engine visibility in minutes.
+                <p className="mt-1 text-xs text-[#5F6B7C]">
+                  Audit technical SEO, schema markup, and AI answer engine readiness automatically.
                 </p>
               </div>
               <Link
                 href="/onboarding"
-                className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500 transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-blue-500/20 hover:bg-blue-700 transition-colors"
               >
                 <span>Start Free Audit</span>
                 <ArrowRight size={15} />
@@ -223,6 +223,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           </div>
         </div>
       </article>
+
+      <Footer />
     </div>
   );
 }

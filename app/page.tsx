@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {
-  Activity,
   AlertCircle,
   AlertTriangle,
   ArrowRight,
@@ -21,7 +20,7 @@ import {
   Users,
   XCircle,
 } from 'lucide-react';
-import { Navbar } from '@/components/layout/Navbar';
+import { Footer, Navbar } from '@/components/layout/Navbar';
 import { ScoreTrendChart } from '@/components/charts/ScoreTrendChart';
 import { BLOG_POSTS } from '@/lib/blog-data';
 
@@ -784,114 +783,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 07. Built for Continuous Growth (Observer Mode Live Feed) */}
+      {/* 07. Who Is Clearflow For? */}
       <section className="border-t border-[#EAE4DE] bg-[#FAF7F5] py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-            {/* Left Live Activity Feed UI */}
-            <div className="rounded-3xl bg-[#192235] text-white p-6 sm:p-8 shadow-xl">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-700/70">
-                <div className="flex items-center gap-2.5">
-                  <Activity size={18} className="text-purple-400" />
-                  <span className="text-sm font-bold">Observer Mode</span>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Monitoring
-                </span>
-              </div>
-
-              <div className="mt-5 divide-y divide-slate-800">
-                {[
-                  {
-                    text: 'New blog page discovered',
-                    time: 'Today, 09:42 AM',
-                    dot: 'bg-blue-400',
-                  },
-                  {
-                    text: 'Meta description removed from /pricing',
-                    time: 'Today, 08:15 AM',
-                    dot: 'bg-amber-400',
-                  },
-                  {
-                    text: 'Canonical issue resolved on /features',
-                    time: 'Yesterday',
-                    dot: 'bg-emerald-400',
-                  },
-                  {
-                    text: 'New FAQ opportunity identified',
-                    time: 'Yesterday',
-                    dot: 'bg-purple-400',
-                  },
-                ].map((event) => (
-                  <div key={event.text} className="py-3.5 flex items-center justify-between gap-4 text-xs sm:text-sm">
-                    <div className="flex items-center gap-3">
-                      <span className={`h-2 w-2 rounded-full shrink-0 ${event.dot}`} />
-                      <span className="text-slate-100 font-medium">{event.text}</span>
-                    </div>
-                    <span className="text-[11px] text-slate-400 shrink-0">{event.time}</span>
-                  </div>
-                ))}
-              </div>
-
-              <p className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
-                Illustrative monitoring activity
-              </p>
-            </div>
-
-            {/* Right Benefit Copy */}
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-purple-600">
-                Beyond One-Time Audits
-              </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#192235]">
-                Your Website Evolves. Your Optimization Should Too.
-              </h2>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#5F6B7C]">
-                New pages, content updates, and website releases can introduce new issues. Clearflow helps you stay informed as your website changes.
-              </p>
-
-              <div className="mt-8 space-y-5 border-t border-[#EAE4DE] pt-6">
-                {[
-                  {
-                    title: 'Detect Changes',
-                    desc: 'Know when important pages or content change.',
-                  },
-                  {
-                    title: 'Prevent Regressions',
-                    desc: 'Discover newly introduced optimization issues.',
-                  },
-                  {
-                    title: 'Track Progress',
-                    desc: 'Understand how your website improves over time.',
-                  },
-                ].map((b) => (
-                  <div key={b.title} className="flex items-start gap-3">
-                    <CheckCircle2 size={18} className="text-purple-600 shrink-0 mt-0.5" />
-                    <div>
-                      <h3 className="text-sm font-bold text-[#192235]">{b.title}</h3>
-                      <p className="text-xs sm:text-sm text-[#5F6B7C]">{b.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8">
-                <Link
-                  href="/how-it-works"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:underline"
-                >
-                  <span>Explore how Observer Mode works</span>
-                  <ArrowRight size={15} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 08. Who Is Clearflow For? */}
-      <section className="border-t border-[#EAE4DE] bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
@@ -1240,51 +1133,33 @@ export default function LandingPage() {
       </section>
 
       {/* 13. Final CTA */}
-      <section className="relative overflow-hidden bg-[#0F172A] py-20 text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:24px_24px] opacity-30" />
-        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-56 w-96 rounded-full bg-blue-600/25 blur-3xl" />
-
-        <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-300">
+      <section className="border-t border-[#EAE4DE] bg-white py-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
             The Future of Search Is Already Here
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl tracking-tight">
+          <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl tracking-tight text-[#192235]">
             Be Discoverable. Be Understandable. Be Answer-Ready.
           </h2>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="mt-4 text-[#5F6B7C] text-sm sm:text-base max-w-xl mx-auto">
             Discover what&apos;s holding your website back and uncover new opportunities across traditional search and AI-powered discovery.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/onboarding"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/30 hover:bg-blue-500 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-sm shadow-blue-500/25 hover:bg-blue-700 transition-colors"
             >
               <span>Start Your Free Website Audit</span>
               <ArrowRight size={16} />
             </Link>
           </div>
-          <p className="mt-4 text-xs text-slate-400">
+          <p className="mt-4 text-xs text-[#8E98A8]">
             No credit card required · Actionable SEO &amp; AEO insights
           </p>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#EAE4DE] bg-[#FAF7F5] py-10 text-xs text-[#8E98A8]">
-        <div className="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-[#192235]">Clearflow AI</span>
-            <span>· Built for modern search &amp; answer engine intelligence.</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link href="/how-it-works" className="hover:text-blue-600">How It Works</Link>
-            <Link href="/blog" className="hover:text-blue-600">Blog</Link>
-            <Link href="/#pricing" className="hover:text-blue-600">Pricing</Link>
-            <Link href="/login" className="hover:text-blue-600">Sign In</Link>
-            <span>© 2026 Clearflow Inc.</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
