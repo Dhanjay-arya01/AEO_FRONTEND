@@ -1,7 +1,6 @@
 export class ApiClient {
   public baseUrl: string;
   private tokenKey = 'siteup_auth_token';
-  private userKey = 'clearflow_session_user';
 
   constructor(baseUrl?: string) {
     this.baseUrl =
@@ -10,39 +9,25 @@ export class ApiClient {
       'http://localhost:5000/api';
   }
 
-  // Session & Token Helpers
+  // Token Helpers (Cookie only)
   public getToken(): string | null {
-    if (typeof window === 'undefined') return null;
-    return localStorage.getItem(this.tokenKey);
+    if (typeof document === 'undefined') return null;
+    const match = document.cookie
+      .split('; ')
+      .find((row) => row.startsWith(`${this.tokenKey}=`));
+    return match ? decodeURIComponent(match.split('=')[1]) : null;
   }
 
   public setToken(token: string): void {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(this.tokenKey, token);
+    if (typeof document !== 'undefined') {
+      const maxAge = 7 * 24 * 60 * 60; // 7 days
+      document.cookie = `${this.tokenKey}=${encodeURIComponent(token)}; path=/; max-age=${maxAge}; SameSite=Lax`;
     }
   }
 
-  public getSessionUser(): any {
-    if (typeof window === 'undefined') return null;
-    const raw = localStorage.getItem(this.userKey);
-    if (!raw) return null;
-    try {
-      return JSON.parse(raw);
-    } catch {
-      return null;
-    }
-  }
-
-  public setSessionUser(user: any): void {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(this.userKey, JSON.stringify(user));
-    }
-  }
-
-  public clearSession(): void {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem(this.tokenKey);
-      localStorage.removeItem(this.userKey);
+  public clearToken(): void {
+    if (typeof document !== 'undefined') {
+      document.cookie = `${this.tokenKey}=; path=/; max-age=0; SameSite=Lax`;
     }
   }
 
@@ -55,21 +40,6 @@ export class ApiClient {
       headers['Authorization'] = `Bearer ${token}`;
     }
     return headers;
-  }
-
-  private saveAuthSession(data: any): void {
-    if (data?.token) {
-      this.setToken(data.token);
-    }
-    if (data?.user) {
-      this.setSessionUser({
-        id: data.user.id || data.user._id,
-        name: data.user.name,
-        email: data.user.email,
-        role: data.user.role,
-        avatar: data.user.avatarUrl,
-      });
-    }
   }
 
   // Auth
@@ -88,7 +58,9 @@ export class ApiClient {
     if (!res.ok || json.success === false) {
       throw new Error(json?.error?.details?.[0] || json?.error?.message || json?.message || 'Signup failed');
     }
-    this.saveAuthSession(json.data);
+    if (json.data?.token) {
+      this.setToken(json.data.token);
+    }
     return json.data;
   }
 
@@ -102,7 +74,9 @@ export class ApiClient {
     if (!res.ok || json.success === false) {
       throw new Error(json?.error?.details?.[0] || json?.error?.message || json?.message || 'Login failed');
     }
-    this.saveAuthSession(json.data);
+    if (json.data?.token) {
+      this.setToken(json.data.token);
+    }
     return json.data;
   }
 
@@ -113,7 +87,7 @@ export class ApiClient {
         headers: this.getHeaders(),
       });
     } finally {
-      this.clearSession();
+      this.clearToken();
     }
   }
 
@@ -125,16 +99,7 @@ export class ApiClient {
     if (!res.ok || json.success === false) {
       throw new Error(json?.error?.message || json?.message || 'Failed to fetch current user');
     }
-    const user = json.data;
-    const sessionUser = {
-      id: user.id || user._id || '',
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      avatar: user.avatarUrl,
-    };
-    this.setSessionUser(sessionUser);
-    return sessionUser;
+    return json.data;
   }
 
   // Users
@@ -163,16 +128,7 @@ export class ApiClient {
     if (!res.ok || json.success === false) {
       throw new Error(json?.error?.message || json?.message || 'Failed to update profile');
     }
-    const updated = json.data;
-    const current = this.getSessionUser();
-    if (updated && current) {
-      this.setSessionUser({
-        ...current,
-        name: updated.name || current.name,
-        avatar: updated.avatarUrl || current.avatar,
-      });
-    }
-    return updated;
+    return json.data;
   }
 
   public async deactivateAccount(): Promise<any> {
@@ -184,7 +140,7 @@ export class ApiClient {
     if (!res.ok || json.success === false) {
       throw new Error(json?.error?.message || json?.message || 'Failed to deactivate account');
     }
-    this.clearSession();
+    this.clearToken();
     return json;
   }
 

@@ -4,20 +4,15 @@ import {
   Sparkles,
   ShieldCheck,
   Target,
-  Bot,
-  Zap,
   CheckCircle2,
   TrendingUp,
-  BarChart3,
-  Search,
-  ChevronRight,
-  Database,
-  Layers,
   ArrowUpRight,
+  BookOpen,
+  Clock,
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
-import { ScoreRing } from '@/components/ui/ScoreRing';
 import { ScoreTrendChart } from '@/components/charts/ScoreTrendChart';
+import { BLOG_PILLARS, BLOG_POSTS } from '@/lib/blog-data';
 
 export default function LandingPage() {
   return (
@@ -250,44 +245,239 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Pipeline Visualization Section */}
-      <section id="pipeline" className="border-t border-[#EAE4DE] bg-white py-20">
+      {/* Blog Section: SEO, AEO & How We Get Leads */}
+      <section id="blog" className="border-t border-[#EAE4DE] bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+                SEO, AEO &amp; GEO Playbooks
+              </span>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#192235]">
+                Learn Why, How &amp; How We Get Leads
+              </h2>
+              <p className="mt-3 text-sm text-[#5F6B7C]">
+                Actionable guides on AI search visibility, ChatGPT search optimization, technical SEO, and turning search citations into qualified customer pipeline.
+              </p>
+            </div>
+
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD9D2] bg-[#FAF7F5] px-4 py-2.5 text-xs font-bold text-[#192235] hover:border-blue-400 hover:text-blue-600 transition-colors shrink-0"
+            >
+              <BookOpen size={14} />
+              <span>View All Articles</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          {/* 3 Strategy Pillar Cards: SEO, AEO, How We Get Leads */}
+          <div className="grid gap-6 md:grid-cols-3 mb-12">
+            {BLOG_PILLARS.map((pillar) => {
+              const isSeo = pillar.category === 'SEO';
+              const isAeo = pillar.category === 'AEO & GEO';
+              return (
+                <Link
+                  key={pillar.category}
+                  href="/blog"
+                  className="saas-card saas-card-hover p-6 bg-[#FAF7F5] border border-[#EAE4DE] flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`grid h-10 w-10 place-items-center rounded-xl ${
+                          isSeo
+                            ? 'bg-blue-100 text-blue-600'
+                            : isAeo
+                            ? 'bg-purple-100 text-purple-600'
+                            : 'bg-emerald-100 text-emerald-600'
+                        }`}
+                      >
+                        {isSeo ? (
+                          <ShieldCheck size={20} />
+                        ) : isAeo ? (
+                          <Target size={20} />
+                        ) : (
+                          <TrendingUp size={20} />
+                        )}
+                      </span>
+                      <span className="text-[11px] font-bold text-[#8E98A8] uppercase tracking-wider">
+                        {pillar.badge}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-bold text-[#192235]">{pillar.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#5F6B7C]">
+                      {pillar.description}
+                    </p>
+                  </div>
+                  <p className="mt-4 pt-3 border-t border-[#EAE4DE] text-xs font-semibold text-[#192235]">
+                    {pillar.leadAngle}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Featured Blog Articles Grid with Cover Images */}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {BLOG_POSTS.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="saas-card saas-card-hover overflow-hidden bg-white border border-[#EAE4DE] flex flex-col group"
+              >
+                <div className="h-40 w-full overflow-hidden border-b border-[#EAE4DE] bg-[#FAF7F5]">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] text-[#8E98A8]">
+                      <span className="font-bold text-blue-600">{post.category}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock size={11} />
+                        {post.readTime}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-sm font-bold text-[#192235] group-hover:text-blue-600 transition-colors line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-[#5F6B7C] line-clamp-2">
+                      {post.subtitle}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-600">
+                    Read article <ArrowRight size={13} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="border-t border-[#EAE4DE] bg-[#FAF7F5] py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
-              Audit Pipeline
+              Pricing
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#192235]">
-              Real-Time End-to-End Processing Workflow
+              Simple, Transparent Plans for Every Growth Stage
             </h2>
             <p className="mt-3 text-sm text-[#5F6B7C]">
-              Every audit transitions through automated stages monitored live via worker queues.
+              Start with a free site audit and upgrade as you scale SEO &amp; AI search visibility across domains.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {[
-              { name: 'Crawl', icon: Search },
-              { name: 'SEO', icon: ShieldCheck },
-              { name: 'AEO', icon: Target },
-              { name: 'Research', icon: Database },
-              { name: 'RAG', icon: Layers },
-              { name: 'Generate', icon: Sparkles },
-              { name: 'Validate', icon: CheckCircle2 },
-            ].map((stage, idx) => {
-              const Icon = stage.icon;
-              return (
-                <div key={stage.name} className="flex items-center">
-                  <div className="flex items-center gap-2 rounded-xl border border-[#EAE4DE] bg-[#FAF7F5] px-4 py-3 text-xs font-bold text-[#192235] shadow-xs">
-                    <Icon size={16} className="text-blue-600" />
-                    <span>{stage.name}</span>
-                  </div>
-                  {idx < 6 && (
-                    <span className="mx-2 text-[#8E98A8] font-bold">→</span>
-                  )}
+          <div className="grid gap-8 md:grid-cols-3">
+            {/* Starter Plan */}
+            <div className="saas-card p-8 bg-white border border-[#EAE4DE] flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5F6B7C]">Starter</span>
+                <div className="mt-3 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold text-[#192235]">$0</span>
+                  <span className="text-xs text-[#8E98A8]">/ forever</span>
                 </div>
-              );
-            })}
+                <p className="mt-3 text-xs text-[#5F6B7C]">
+                  Ideal for testing technical SEO and AEO readiness on your primary website.
+                </p>
+                <div className="mt-6 space-y-3 border-t border-[#EAE4DE] pt-6">
+                  {[
+                    '1 active project domain',
+                    'Full SEO + AEO initial crawl',
+                    'Up to 25 audited pages',
+                    'Actionable issue checklist',
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-[#192235]">
+                      <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Link
+                href="/onboarding"
+                className="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFD9D2] bg-[#FAF7F5] py-3 text-xs font-bold text-[#192235] hover:border-blue-400 hover:text-blue-600 transition-colors"
+              >
+                Start Free Audit
+              </Link>
+            </div>
+
+            {/* Growth Plan (Highlighted) */}
+            <div className="saas-card p-8 bg-white border-2 border-blue-600 shadow-lg flex flex-col justify-between relative">
+              <span className="absolute -top-3 right-6 rounded-full bg-blue-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                Most Popular
+              </span>
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Growth</span>
+                <div className="mt-3 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold text-[#192235]">$49</span>
+                  <span className="text-xs text-[#8E98A8]">/ month</span>
+                </div>
+                <p className="mt-3 text-xs text-[#5F6B7C]">
+                  Built for SaaS teams actively capturing organic Google &amp; ChatGPT Search leads.
+                </p>
+                <div className="mt-6 space-y-3 border-t border-[#EAE4DE] pt-6">
+                  {[
+                    'Up to 5 project domains',
+                    'Unlimited SEO + AEO + Observer audits',
+                    'ChatGPT, Perplexity & Claude citation tracking',
+                    'AI FAQ & JSON-LD schema generator',
+                    'Competitor content gap benchmarks',
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-[#192235]">
+                      <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Link
+                href="/signup"
+                className="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-xs font-bold text-white shadow-sm shadow-blue-500/20 hover:bg-blue-700 transition-colors"
+              >
+                <span>Get Started with Growth</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            {/* Agency / Scale Plan */}
+            <div className="saas-card p-8 bg-white border border-[#EAE4DE] flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-purple-600">Scale &amp; Agencies</span>
+                <div className="mt-3 flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold text-[#192235]">$149</span>
+                  <span className="text-xs text-[#8E98A8]">/ month</span>
+                </div>
+                <p className="mt-3 text-xs text-[#5F6B7C]">
+                  For marketing agencies and multi-brand teams managing high-volume client pipelines.
+                </p>
+                <div className="mt-6 space-y-3 border-t border-[#EAE4DE] pt-6">
+                  {[
+                    '25+ client domains',
+                    'Dedicated priority worker queue',
+                    'Continuous Observer Mode monitoring',
+                    'White-label audit & lead reports',
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 text-xs text-[#192235]">
+                      <CheckCircle2 size={15} className="text-purple-600 shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Link
+                href="/signup"
+                className="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFD9D2] bg-[#FAF7F5] py-3 text-xs font-bold text-[#192235] hover:border-purple-400 hover:text-purple-600 transition-colors"
+              >
+                Choose Scale Plan
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -327,8 +517,9 @@ export default function LandingPage() {
             <span>· Built for modern search & answer engine intelligence.</span>
           </div>
           <div className="flex items-center gap-6">
-            <Link href="/login" className="hover:text-blue-600">User Login</Link>
-            <Link href="/login" className="hover:text-blue-600">Admin Console</Link>
+            <Link href="/blog" className="hover:text-blue-600">Blog</Link>
+            <Link href="/#pricing" className="hover:text-blue-600">Pricing</Link>
+            <Link href="/login" className="hover:text-blue-600">Sign In</Link>
             <span>© 2026 Clearflow Inc.</span>
           </div>
         </div>

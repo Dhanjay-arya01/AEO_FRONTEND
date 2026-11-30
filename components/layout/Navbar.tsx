@@ -25,8 +25,8 @@ export function Navbar() {
         <nav className="hidden items-center gap-8 text-sm font-medium text-[#5F6B7C] md:flex">
           <Link href="/#how" className="hover:text-blue-600 transition-colors">How it works</Link>
           <Link href="/#features" className="hover:text-blue-600 transition-colors">SEO + AEO</Link>
-          <Link href="/#pipeline" className="hover:text-blue-600 transition-colors">Pipeline</Link>
-          <Link href="/#preview" className="hover:text-blue-600 transition-colors">Platform</Link>
+          <Link href="/blog" className="hover:text-blue-600 transition-colors">Blog</Link>
+          <Link href="/#pricing" className="hover:text-blue-600 transition-colors">Pricing</Link>
         </nav>
 
         <div className="flex items-center gap-3">
